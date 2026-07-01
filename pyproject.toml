@@ -1,0 +1,29 @@
+[project]
+name = "mise-lab"
+version = "0.0.1"
+description = "Portable UMI + Diffusion Policy pipeline (collect -> train -> deploy)"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "zarr>=2.16,<3",
+    "numcodecs>=0.11",
+    "imagecodecs>=2023.9.18",
+    "rerun-sdk>=0.30,<0.34",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mise-lab = "mise_lab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mise_lab"]
